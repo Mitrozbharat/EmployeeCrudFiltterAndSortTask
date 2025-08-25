@@ -1,0 +1,58 @@
+﻿@model EmployeeCrudFiltterAndSortTask.Models.EmployeeUpdateDto
+
+<h2>Delete Employee</h2>
+
+<form asp-action="Delete" method="post">
+    @Html.HiddenFor(m => m.EmployeeID)
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-6">
+            <div class="form-group mb-2">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" disabled class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="form-group mb-2">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" disabled class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="form-group mb-2">
+                <label asp-for="Department"></label>
+                <input asp-for="Department" disabled class="form-control" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="form-group mb-2">
+                <label asp-for="Salary"></label>
+                <input asp-for="Salary" disabled type="number" class="form-control" />
+                <span asp-validation-for="Salary" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="form-group mb-2">
+                <label asp-for="JoiningDate"></label>
+                <input asp-for="JoiningDate" disabled type="date" class="form-control" />
+                <span asp-validation-for="JoiningDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

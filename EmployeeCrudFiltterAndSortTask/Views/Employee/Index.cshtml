@@ -1,0 +1,143 @@
+﻿@model EmployeeCrudFiltterAndSortTask.Models.EmployeeFilterViewModel
+
+<div class="container my-4">
+    <h2 class="text-center text-primary mb-4">Employee List</h2>
+
+    <!-- 🔗 Add Employee -->
+    <div class="mb-3 text-start">
+        <a asp-action="Create" class="btn btn-success">+ Add Employee</a>
+    </div>
+
+    <!-- 🔍 Filter Section -->
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-4">
+            <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search Name or Department" />
+        </div>
+       
+        @* <div class="col-md-2">
+            <input type="number" name="JoiningYear" value="@(Model.JoiningYear ?? null)" class="form-control" placeholder="Joining Year" />
+        </div> *@
+        <div class="col-8 text-end">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Reset</a>
+        </div>
+      
+    </form>
+    <!-- 📋 Employee Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-SortBy="@(Model.SortBy == "NameAsc" ? "NameDesc" : "NameAsc")"
+                               asp-route-SearchTerm="@Model.SearchTerm"
+                               asp-route-JoiningYear="@Model.JoiningYear"
+                               class="text-white text-decoration-none">
+                                Name @((Model.SortBy == "NameAsc") ? "↑" : (Model.SortBy == "NameDesc") ? "↓" : "")
+                            </a>
+                        </th>
+                        <th>Email</th>
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-SortBy="@(Model.SortBy == "DepartmentAsc" ? "DepartmentDesc" : "DepartmentAsc")"
+                               asp-route-SearchTerm="@Model.SearchTerm"
+                               asp-route-JoiningYear="@Model.JoiningYear"
+                               class="text-white text-decoration-none">
+                                Department @((Model.SortBy == "DepartmentAsc") ? "↑" : (Model.SortBy == "DepartmentDesc") ? "↓" : "")
+                            </a>
+                        </th>
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-SortBy="@(Model.SortBy == "SalaryAsc" ? "SalaryDesc" : "SalaryAsc")"
+                               asp-route-SearchTerm="@Model.SearchTerm"
+                               asp-route-JoiningYear="@Model.JoiningYear"
+                               class="text-white text-decoration-none">
+                                Salary @((Model.SortBy == "SalaryAsc") ? "↑" : (Model.SortBy == "SalaryDesc") ? "↓" : "")
+                            </a>
+                        </th>
+                        <th>Joining Date</th>
+                        <th colspan="2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Employees != null && Model.Employees.Any())
+                    {
+                        foreach (var emp in Model.Employees)
+                        {
+                            <tr>
+                                <td>@emp.Name</td>
+                                <td>@emp.Email</td>
+                                <td>@emp.Department</td>
+                                <td>₹ @emp.Salary</td>
+                                <td>@emp.JoiningDate</td>
+                                <td>
+                                    <a asp-action="Update" asp-controller="Employee" asp-route-id="@emp.EmployeeID" class="btn btn-sm btn-warning">Edit</a>
+                                </td>
+                                <td>
+                                    <a asp-action="Delete" asp-controller="Employee" asp-route-id="@emp.EmployeeID" class="btn btn-sm btn-danger">Delete</a>
+                                </td>
+                            </tr>
+                        }
+
+
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-muted text-center">🚫 No employees found.</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+            <nav aria-label="Employee Pagination" class="mt-3">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-Page="@(Model.Page - 1)"
+                           asp-route-SearchTerm="@Model.SearchTerm"
+                           asp-route-JoiningYear="@Model.JoiningYear"
+                           asp-route-MinSalary="@Model.MinSalary"
+                           asp-route-MaxSalary="@Model.MaxSalary"
+                           asp-route-SortBy="@Model.SortBy">
+                            Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(Model.Page == i ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-Page="@i"
+                               asp-route-SearchTerm="@Model.SearchTerm"
+                               asp-route-JoiningYear="@Model.JoiningYear"
+                               asp-route-MinSalary="@Model.MinSalary"
+                               asp-route-MaxSalary="@Model.MaxSalary"
+                               asp-route-SortBy="@Model.SortBy">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-Page="@(Model.Page + 1)"
+                           asp-route-SearchTerm="@Model.SearchTerm"
+                           asp-route-JoiningYear="@Model.JoiningYear"
+                           asp-route-MinSalary="@Model.MinSalary"
+                           asp-route-MaxSalary="@Model.MaxSalary"
+                           asp-route-SortBy="@Model.SortBy">
+                            Next
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+</div>
